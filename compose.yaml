@@ -12,8 +12,6 @@ services:
 
   fluentd:
     image: fluent/fluentd:v1.19.0-1.0
-    container_name: fluentd
-    command: sh -c "gem install fluent-plugin-record-modifier && fluentd -c /fluentd/etc/fluent.conf"
     user: root
     ports:
       - "24224:24224"
@@ -21,9 +19,8 @@ services:
       - FLUENTD_OPT=-vv
     volumes:
       - ./fluentd.conf:/fluentd/etc/fluent.conf
-      - ./var/log/td-agent/:/var/log/td-agent/
+      - ./fluentd:/var/log/fluentd
       - ./logs:/logs:ro
-    restart: always
 
   log-gen-1:
     image: busybox:1.37.0
